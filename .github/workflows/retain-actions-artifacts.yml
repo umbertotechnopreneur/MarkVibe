@@ -1,0 +1,28 @@
+# VBWR B
+# Project: MarkVibe
+# Repository: https://github.com/umbertotechnopreneur/MarkVibe
+# Creator: Umberto Giacobbi | https://umbertogiacobbi.biz
+# VibeWare: Human intent, AI execution, and plenty of tokens
+# Manifesto: https://umbertogiacobbi.biz/vibeware/manifesto
+# Created with AI: OpenAI Codex; GitHub Actions artifact retention; 2026-12-06
+# Human guidance: keep the latest two successful builds and release artifacts.
+# Copyright (c) 2026 Umberto Giacobbi
+# SPDX-License-Identifier: MIT
+# License: MIT - see LICENSE
+# VBWR E
+name: Retain CI artifacts
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retain:
+    uses: umbertotechnopreneur/VibeKit/.github/workflows/retain-actions-artifacts.yml@4d5b21327ed2ad89ef5a483f50a51a501676807f
+    with:
+      policy_sha: 4d5b21327ed2ad89ef5a483f50a51a501676807f
