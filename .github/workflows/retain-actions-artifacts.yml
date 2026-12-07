@@ -5,7 +5,7 @@
 # VibeWare: Human intent, AI execution, and plenty of tokens
 # Manifesto: https://umbertogiacobbi.biz/vibeware/manifesto
 # Created with AI: OpenAI Codex; GitHub Actions artifact retention; 2026-12-06
-# Human guidance: keep the latest two successful builds and release artifacts.
+# Human guidance: keep published release assets and clean up completed CI artifacts.
 # Copyright (c) 2026 Umberto Giacobbi
 # SPDX-License-Identifier: MIT
 # License: MIT - see LICENSE
@@ -16,6 +16,12 @@ on:
   schedule:
     - cron: '37 3 * * *'
   workflow_dispatch:
+    inputs:
+      apply:
+        description: Delete eligible Actions artifacts
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   actions: write
@@ -23,6 +29,7 @@ permissions:
 
 jobs:
   retain:
-    uses: umbertotechnopreneur/VibeKit/.github/workflows/retain-actions-artifacts.yml@4d5b21327ed2ad89ef5a483f50a51a501676807f
+    uses: umbertotechnopreneur/VibeKit/.github/workflows/retain-actions-artifacts.yml@45cda92a83d7e09b98023e6837bd0f8ae3ece700
     with:
-      policy_sha: 4d5b21327ed2ad89ef5a483f50a51a501676807f
+      policy_sha: 45cda92a83d7e09b98023e6837bd0f8ae3ece700
+      apply: ${{ github.event_name == 'schedule' || inputs.apply }}
